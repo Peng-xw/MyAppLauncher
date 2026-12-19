@@ -112,7 +112,7 @@ public class MainActivity extends Activity {
     private void loadInstalledApps() {
         PackageManager pm = getPackageManager();
         Intent mainIntent = new Intent(Intent.ACTION_MAIN, null);
-        mainIntent.addCategory(Intent.CATEGORY_LAUNCHER);
+        List<ApplicationInfo> apps = pm.getInstalledApplications(0);
 
         List<ResolveInfo> activities = pm.queryIntentActivities(mainIntent, 0);
         List<ResolveInfo> filtered = new ArrayList<>();
